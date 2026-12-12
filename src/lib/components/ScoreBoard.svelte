@@ -1,4 +1,4 @@
-<script>
+<script lang="ts">
 	let { score, bestScore } = $props();
 </script>
 

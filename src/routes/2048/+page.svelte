@@ -1,4 +1,4 @@
-<script>
+<script lang="ts">
 	import GameBoard from '../../lib/components/GameBoard.svelte';
 	import ScoreBoard from '../../lib/components/ScoreBoard.svelte';
 	import { moveWithScore, canMove, hasMoves, spawn } from '@jialisheng/arcade-core';
@@ -6,6 +6,7 @@
 	import { onMount } from 'svelte';
 	import { gameStats } from '../../lib/state/gameStats.svelte.js';
 	import GameControls from '../../lib/components/GameControls.svelte';
+	import type { Direction, Board2048 } from '@jialisheng/arcade-core';
 
 	let board = $state(createInitialBoard());
 	let score = $state(0);
@@ -24,10 +25,7 @@
 		}
 	});
 
-	/**
-	 * @param {"left" | "right" | "up" | "down"} direction
-	 */
-	function handleMove(direction) {
+	function handleMove(direction: Direction) {
 		if (isGameOver || (hasWon && !keepPlaying)) {
 			return;
 		}
@@ -49,10 +47,7 @@
 		board = spawn(newBoardObject.board);
 	}
 
-	/**
-	 * @param {KeyboardEvent} event
-	 */
-	function handleKeyDown(event) {
+	function handleKeyDown(event: KeyboardEvent) {
 		switch (event.key) {
 			case 'ArrowLeft':
 				event.preventDefault();
@@ -92,11 +87,7 @@
 		keepPlaying = false;
 	}
 
-	/**
-	 * @param {number[][]} board
-	 * @returns {boolean}
-	 */
-	function checkWin(board) {
+	function checkWin(board: Board2048) {
 		if (board.flat().some((value) => value >= 2048)) {
 			return true;
 		} else {

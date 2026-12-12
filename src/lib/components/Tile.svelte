@@ -1,9 +1,10 @@
-<script>
-	/** @type {{ value: number }} */
-	let { value } = $props();
+<script lang="ts">
+	type Props = {
+		value: number;
+	};
+	let { value }: Props = $props();
 
-	/** @type {Record<number, { background: string, text: string }>} */
-	const tileColors = {
+	const tileColors: Record<number, { background: string; text: string }> = {
 		2: { background: '#EEE4DA', text: '#40362B' },
 		4: { background: '#E8D6B9', text: '#40362B' },
 		8: { background: '#E4C79D', text: '#40362B' },

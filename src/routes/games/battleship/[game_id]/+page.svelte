@@ -1,4 +1,4 @@
-<script>
+<script lang="ts">
 	import BattleshipBoard from '#lib/components/BattleshipBoard.svelte';
 	import { isGameComplete } from '@jialisheng/arcade-core';
 	import { invalidateAll } from '$app/navigation';

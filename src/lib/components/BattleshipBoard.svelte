@@ -1,23 +1,21 @@
-<script>
-	import { isValidShot } from '@jialisheng/arcade-core';
+<script lang="ts">
+	import { isValidShot, createRandomBoard } from '@jialisheng/arcade-core';
 	import { enhance } from '$app/forms';
+	type Board = ReturnType<typeof createRandomBoard>;
+	type Cell = Board[number][number];
 
 	let { board, title, canFire = false, sunkShips = [], isFiring = $bindable(false) } = $props();
 
 	const columnLabels = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J'];
 
-	/**
-	 * @param {{cancel: () => void}} params
-	 */
-	function handleFire({ cancel }) {
+	function handleFire({ cancel }: { cancel: () => void }) {
 		if (isFiring) {
 			cancel();
 			return;
 		}
 		isFiring = true;
 
-		/** @param {{update: () => Promise<void>}} params */
-		return async ({ update }) => {
+		return async ({ update }: { update: () => Promise<void> }) => {
 			try {
 				await update();
 			} finally {
@@ -26,11 +24,7 @@
 		};
 	}
 
-	/**
-	 * @param {{shipName: string | null, fired: boolean}} cell
-	 * @returns {string}
-	 */
-	function getCellState(cell) {
+	function getCellState(cell: Cell): string {
 		if (cell.fired) {
 			if (cell.shipName === null) {
 				return 'Miss';

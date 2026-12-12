@@ -1,10 +1,14 @@
-<script>
+<script lang="ts">
 	import { resolve } from '$app/paths';
 	import Button from '#lib/components/Button.svelte';
 
 	let { data, form } = $props();
-	let waitingGames = $derived(data.games.filter((game) => game.status === 'waiting'));
-	let activeGames = $derived(data.games.filter((game) => game.status === 'active'));
+	let waitingGames = $derived(
+		data.games.filter((game: { status: string }) => game.status === 'waiting')
+	);
+	let activeGames = $derived(
+		data.games.filter((game: { status: string }) => game.status === 'active')
+	);
 </script>
 
 <svelte:head>

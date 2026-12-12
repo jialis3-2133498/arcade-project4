@@ -1,14 +1,13 @@
-<script>
-	/**
-	 * @type {{
-	 *     label: string,
-	 *     onclick?: (event: MouseEvent) => void,
-	 *     class?: string,
-	 *     "aria-label"?: string,
-	 *     type?: "button" | "reset" | "submit",
-	 *     disabled?: boolean
-	 * }}
-	 */
+<script lang="ts">
+	type Props = {
+		label: string;
+		onclick?: (event: MouseEvent) => void;
+		class?: string;
+		'aria-label'?: string;
+		type?: 'button' | 'reset' | 'submit';
+		disabled?: boolean;
+	};
+
 	let {
 		label,
 		onclick = undefined,
@@ -16,7 +15,7 @@
 		'aria-label': ariaLabel = undefined,
 		type = 'button',
 		disabled = false
-	} = $props();
+	}: Props = $props();
 </script>
 
 <button {type} {onclick} {disabled} class={`shared-button ${className}`} aria-label={ariaLabel}>

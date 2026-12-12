@@ -1,4 +1,4 @@
-<script>
+<script lang="ts">
 	/** @type {{ onNewGame: () => void }} */
 	let { onNewGame } = $props();
 </script>
