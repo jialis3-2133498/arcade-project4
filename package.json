@@ -37,6 +37,6 @@
 		"vite": "^8.3.0"
 	},
 	"dependencies": {
-		"@jialisheng/arcade-core": "^0.3.0"
+		"@jialisheng/arcade-core": "0.3.0"
 	}
 }
