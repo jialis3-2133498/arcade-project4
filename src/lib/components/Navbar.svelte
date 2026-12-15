@@ -49,6 +49,15 @@
 				</a>
 			</li>
 
+			<li>
+				<a
+					href={resolve('/games/the-mind')}
+					aria-current={page.url.pathname.startsWith('/games/the-mind') ? 'page' : undefined}
+				>
+					The Mind
+				</a>
+			</li>
+
 			{#if user}
 				<li>{user.email}</li>
 				<li>
