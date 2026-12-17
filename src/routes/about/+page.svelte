@@ -1,4 +1,4 @@
-<script>
+<script lang="ts">
 	import { asset } from '$app/paths';
 </script>
 

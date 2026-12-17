@@ -1,4 +1,4 @@
-<script>
+<script lang="ts">
 	import Tile from './Tile.svelte';
 	let { board } = $props();
 </script>

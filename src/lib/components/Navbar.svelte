@@ -1,4 +1,4 @@
-<script>
+<script lang="ts">
 	import { page } from '$app/state';
 	import { resolve } from '$app/paths';
 	import Button from '#lib/components/Button.svelte';
@@ -46,6 +46,15 @@
 					aria-current={page.url.pathname.startsWith('/games/battleship') ? 'page' : undefined}
 				>
 					Battleship
+				</a>
+			</li>
+
+			<li>
+				<a
+					href={resolve('/games/the-mind')}
+					aria-current={page.url.pathname.startsWith('/games/the-mind') ? 'page' : undefined}
+				>
+					The Mind
 				</a>
 			</li>
 
