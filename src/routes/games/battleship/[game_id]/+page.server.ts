@@ -1,7 +1,8 @@
 import { API_BASE_URL } from '$app/env/private';
 import { error, fail } from '@sveltejs/kit';
+import type { PageServerLoad, Actions } from './$types';
 
-export async function load(event) {
+export const load: PageServerLoad = async (event) => {
 	const gameId = event.params.game_id;
 	let response;
 	let data;
@@ -19,7 +20,7 @@ export async function load(event) {
 	return {
 		game: data
 	};
-}
+};
 
 export const actions = {
 	fire: async (event) => {
@@ -94,4 +95,4 @@ export const actions = {
 			shot: data
 		};
 	}
-};
+} satisfies Actions;

@@ -1,7 +1,8 @@
-import { error, json } from '@sveltejs/kit';
+import { error } from '@sveltejs/kit';
 import { API_BASE_URL } from '$app/env/private';
+import type { RequestHandler } from './$types';
 
-export async function POST(event) {
+export const POST: RequestHandler = async (event) => {
 	const sessionId = event.cookies.get('sid');
 	if (!sessionId) {
 		return error(401, 'Log in required');
@@ -19,5 +20,5 @@ export async function POST(event) {
 		return error(response.status, 'Unable to get a socket ticket');
 	}
 	const data: { ticket: string } = await response.json();
-	return json({ ticket: data.ticket });
-}
+	return Response.json({ ticket: data.ticket });
+};

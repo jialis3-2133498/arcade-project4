@@ -1,5 +1,6 @@
 import { fail, redirect } from '@sveltejs/kit';
 import { API_BASE_URL } from '$app/env/private';
+import type { Actions } from './$types';
 
 export const actions = {
 	default: async (event) => {
@@ -45,4 +46,4 @@ export const actions = {
 		}
 		redirect(303, '/login/');
 	}
-};
+} satisfies Actions;
