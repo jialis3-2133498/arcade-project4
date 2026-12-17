@@ -6,14 +6,14 @@
 	<title>Home | Arcade</title>
 	<meta
 		name="description"
-		content="Explore and play Crossword, 2048 and Battleship arcade games."
+		content="Explore and play Crossword, 2048, Battleship, and The Mind arcade games."
 	/>
 </svelte:head>
 
-<h1>Welcome to My Arcade</h1>
+<h1>Welcome to Arcade</h1>
 
 <p>
-	Explore my collection of arcade games, challenge yourself, and have fun playing Crossword, 2048,
+	Explore our collection of arcade games, challenge yourself, and have fun playing Crossword, 2048,
 	and Battleship.
 </p>
 
@@ -34,6 +34,13 @@
 		<h2>Battleship</h2>
 		<p>Challenge another player, locate enemy ships, and sink their entire fleet to win!</p>
 		<a href={resolve('/games/battleship')}>Play Battleship</a>
+	</article>
+
+	<article class="game-card">
+		<h2>The Mind</h2>
+		<p>Work together to play cards in ascending order
+        without communicating with your teammates.</p>
+		<a href={resolve('/games/the-mind')}>Play The Minde</a>
 	</article>
 </div>
 
@@ -67,7 +74,13 @@
 	}
 	@media (min-width: 48rem) {
 		.game-container {
-			grid-template-columns: repeat(3, 1fr);
+			grid-template-columns: repeat(2, 1fr);
+		}
+	}
+
+	@media (min-width: 75rem) {
+		.game-container {
+			grid-template-columns: repeat(4, 1fr);
 		}
 	}
 </style>
