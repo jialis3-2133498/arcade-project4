@@ -11,7 +11,7 @@
 <section aria-label="Your hand">
 	<ul>
 		{#each cards as card, i}
-			<li class:next={i === 0}> {card}</li>
+			<li class:next={i === 0}>{card}</li>
 		{/each}
 	</ul>
 	<button class="play-button" onclick={onPlay} disabled={disabled || cards.length === 0}>
@@ -41,11 +41,11 @@
 		font-size: var(--text-xlarge);
 		font-weight: bold;
 	}
-    .next{
-        background-color: bisque;
-        transform: translatey(-0.5rem);
-    }
-    .play-button {
+	.next {
+		background-color: bisque;
+		transform: translatey(-0.5rem);
+	}
+	.play-button {
 		display: inline-flex;
 		align-items: center;
 		justify-content: center;
@@ -58,8 +58,8 @@
 		font-weight: bold;
 		text-decoration: none;
 	}
-    .play-button:hover:not(:disabled) {
-	background-color: var(--color-accent);
-	color: var(--color-text);
-}
+	.play-button:hover:not(:disabled) {
+		background-color: var(--color-accent);
+		color: var(--color-text);
+	}
 </style>
