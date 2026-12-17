@@ -9,9 +9,24 @@
 	import { goto } from '$app/navigation';
 	import { resolve } from '$app/paths';
 
+	type CompletedGame = {
+		roomId: string;
+		creatorId: string;
+		players: {
+			playerId: string;
+			username: string;
+		}[];
+		status: 'finished';
+		result: 'won' | 'lost' | 'abandoned';
+		level: number;
+		lives: number;
+		finishedAt: string;
+	};
+
 	let game = $state<ClientGameState | null>(null); //game is a ClientGameState type/object
 	let socket: WebSocket | null = null; //socket starts as null
 	let connectionError = $state('');
+	let completedGame = $state<CompletedGame | null>(null);
 
 	function sendPlay() {
 		if (game === null) {
@@ -56,6 +71,12 @@
 				connectionError = `${joinResponse.status}: ${data.error}`;
 				return;
 			}
+			const joinData = await joinResponse.json();
+			if (joinData.completedGame) {
+				completedGame = joinData.completedGame;
+				return;
+			}
+
 			const response = await fetch('/socket-ticket', { method: 'POST' });
 
 			if (!response.ok) {
@@ -99,49 +120,74 @@
 	let { data } = $props();
 
 </script>
-
-	{#if game !== null}
-		<h1>The Mind: Level {game.level}</h1>
-		{#if game.status !== 'finished'}
-			<button class="game-button" onclick={sendLeave}>Leave Game</button>
+	{#if completedGame !== null} 
+		<h1>The Mind: Completed Game</h1>
+		{#if completedGame.result === 'won'}
+			<p>Congratulations! You win!</p>
+		{:else if completedGame.result === 'lost'}
+			<p>Game over. Out of lives on level {completedGame.level}.</p>
+		{:else}
+			<p>The game was abandoned.</p>
 		{/if}
-		<a class="game-button" href={resolve('/games/the-mind')}>Back to Lobby</a>
-	{/if}
-	{#if connectionError && game === null}
-		<p role="alert">{connectionError}</p>
-		<a class="game-button" href={resolve('/games/the-mind')}>
+		<h2>Game Summary</h2>
+		<p>Final Level: {completedGame.level}</p>
+		<p>Remaining Lives: {completedGame.lives}</p>
+		<p>Completed At: {new Date(completedGame.finishedAt).toLocaleString()}</p>
+
+		<h2>Players</h2>
+		<ul>
+			{#each completedGame.players as player (player.playerId)}
+				<li>{player.username}</li>
+			{/each}
+		</ul>
+		<a class='game-button' href={resolve('/games/the-mind')}>
 			Back to Lobby
 		</a>
-	{:else if game === null}
-		<p>Connecting...</p>
-	{:else if game.status === 'waiting'}
-		<PlayerList players={game.players} />
-		{#if game.creatorId === data.user?.userId}
-			<button
-				class="game-button"
-				onclick={startGame}
-				disabled={game.players.length < 2 || game.players.some((player) => !player.connected)}
-			>
-				Start Game
-			</button>
-		{:else}
-			<p>waiting for the host to start</p>
-		{/if}
-	{:else if game.status === 'playing'}
-		<GameStatus level={game.level} lives={game.lives} pile={game.pile} />
-		<PlayerList players={game.players} />
-		<Hand
-			cards={game.hand}
-			onPlay={sendPlay}
-			disabled={game.players.some((player) => !player.connected)}
-			/>
+
 	{:else}
-		{#if game.result === 'won'}
-			<p>Congratulations! You win!</p>
-		{:else if game.result === 'lost'}
-			<p>Game over. Out of lives on level {game.level}.</p>
+		{#if game !== null}
+			<h1>The Mind: Level {game.level}</h1>
+			{#if game.status !== 'finished'}
+				<button class="game-button" onclick={sendLeave}>Leave Game</button>
+			{/if}
+			<a class="game-button" href={resolve('/games/the-mind')}>Back to Lobby</a>
+		{/if}
+		{#if connectionError && game === null}
+			<p role="alert">{connectionError}</p>
+			<a class="game-button" href={resolve('/games/the-mind')}>
+				Back to Lobby
+			</a>
+		{:else if game === null}
+			<p>Connecting...</p>
+		{:else if game.status === 'waiting'}
+			<PlayerList players={game.players} />
+			{#if game.creatorId === data.user?.userId}
+				<button
+					class="game-button"
+					onclick={startGame}
+					disabled={game.players.length < 2 || game.players.some((player) => !player.connected)}
+				>
+					Start Game
+				</button>
+			{:else}
+				<p>waiting for the host to start</p>
+			{/if}
+		{:else if game.status === 'playing'}
+			<GameStatus level={game.level} lives={game.lives} pile={game.pile} />
+			<PlayerList players={game.players} />
+			<Hand
+				cards={game.hand}
+				onPlay={sendPlay}
+				disabled={game.players.some((player) => !player.connected)}
+				/>
 		{:else}
-			<p>A player left the game so it has ended. Please start a new game and try again.</p>
+			{#if game.result === 'won'}
+				<p>Congratulations! You win!</p>
+			{:else if game.result === 'lost'}
+				<p>Game over. Out of lives on level {game.level}.</p>
+			{:else}
+				<p>A player left the game so it has ended. Please start a new game and try again.</p>
+			{/if}
 		{/if}
 	{/if}
 
