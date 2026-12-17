@@ -1,7 +1,7 @@
 import { fail, redirect } from '@sveltejs/kit';
 import { API_BASE_URL } from '$app/env/private';
 import type { Actions } from './$types';
-import { dev } from '$app/environment';
+import { dev } from '$app/env';
 
 export const actions = {
 	default: async (event) => {
@@ -58,6 +58,6 @@ export const actions = {
 			sameSite: 'lax',
 			maxAge: 7 * 24 * 60 * 60
 		});
-		redirect(303, '/games/battleship/');
+		redirect(303, '/');
 	}
 } satisfies Actions;
