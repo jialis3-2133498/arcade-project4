@@ -8,7 +8,7 @@
 
 <header>
 	<nav aria-label="Main navigation">
-		<p class="site-title">Jiali Sheng's Arcade</p>
+		<p class="site-title">Jiali and Jeremy's Arcade</p>
 		<ul>
 			<li>
 				<a href={resolve('/')} aria-current={page.route.id === '/' ? 'page' : undefined}> Home </a>
