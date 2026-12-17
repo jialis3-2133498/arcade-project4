@@ -197,7 +197,7 @@
 
 	.welcome-actions a:last-child {
 		background-color: transparent;
-		color: var(--color-accent-dark);
+		color: var(--color-text);
 	}
 
 	.mind-lobby {
