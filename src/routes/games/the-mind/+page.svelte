@@ -2,6 +2,7 @@
 	import { resolve } from '$app/paths';
 	import Button from '#lib/components/Button.svelte';
 	import type { ClientGameState } from '@jialisheng/arcade-core';
+	import { refreshAll } from '$app/navigation';
 
 	let { data, form } = $props();
 	let waitingRooms = $derived(data.rooms.filter((room) => room.status === 'waiting'));
@@ -20,9 +21,14 @@
 <div class="mind-lobby">
 	<h1>The Mind</h1>
 	{#if data.user}
+	<div class='lobby-actions'>
+
 		<form method="POST" action="?/create">
 			<Button label="Create Room" type="submit" />
 		</form>
+
+		<Button label='Refresh Rooms' type='button' onclick={() => refreshAll()} />
+	</div>
 
 		{#if form?.error}
 			<p class="error-message" role="alert">{form.error}</p>
@@ -196,5 +202,12 @@
 
 	.mind-lobby {
 		text-align: center;
+	}
+	.lobby-actions {
+		display: flex;
+		justify-content: center;
+		flex-wrap: wrap;
+		gap: var(--space-large);
+		margin-bottom: var(--space-large);
 	}
 </style>
