@@ -10,7 +10,7 @@
 	import { resolve } from '$app/paths';
 
 	let game = $state<ClientGameState | null>(null); //game is a ClientGameState type/object
-	let socket: WebSocket | null = null;    //socket starts as null
+	let socket: WebSocket | null = null; //socket starts as null
 
 	function sendPlay() {
 		if (game === null) {
@@ -60,8 +60,8 @@
 			console.log('Socket closed:', event.code, event.reason);
 		};
 	}
-    // 
-	onMount(() => { 
+	//
+	onMount(() => {
 		connect();
 		return () => socket?.close();
 	});
@@ -71,7 +71,7 @@
 {#if game !== null}
 	<h1>The Mind: Level {game.level}</h1>
 	{#if game.status !== 'finished'}
-		<button class ="game-button" onclick={sendLeave}>Leave Game</button>
+		<button class="game-button" onclick={sendLeave}>Leave Game</button>
 	{/if}
 	<a class="game-button" href={resolve('/games/the-mind')}>Back to Lobby</a>
 {/if}
@@ -80,7 +80,8 @@
 {:else if game.status === 'waiting'}
 	<PlayerList players={game.players} />
 	{#if game.creatorId === data.user?.userId}
-		<button class="game-button"
+		<button
+			class="game-button"
 			onclick={startGame}
 			disabled={game.players.length < 2 || game.players.some((player) => !player.connected)}
 		>
@@ -106,6 +107,7 @@
 		<p>A player left the game so it has ended. Please start a new game and try again.</p>
 	{/if}
 {/if}
+
 <style>
 	.game-button {
 		display: inline-flex;
@@ -119,15 +121,13 @@
 		border-radius: var(--radius-medium);
 		font-weight: bold;
 		text-decoration: none;
-        
 	}
-    button:disabled {
-	opacity: 0.5;
-	cursor: not-allowed;
-}
-.game-button:hover:not(:disabled) {
-	background-color: var(--color-accent);
-	color: var(--color-text);
-}
-
+	button:disabled {
+		opacity: 0.5;
+		cursor: not-allowed;
+	}
+	.game-button:hover:not(:disabled) {
+		background-color: var(--color-accent);
+		color: var(--color-text);
+	}
 </style>
