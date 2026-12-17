@@ -3,13 +3,13 @@
 </script>
 
 <svelte:head>
-	<title>About | Jiali Sheng's Arcade</title>
-	<meta name="description" content="Learn about my background, education, and experience." />
+	<title>About | Arcade</title>
+	<meta name="description" content="Learn about our background, education, and experience." />
 </svelte:head>
 
-<h1>Who is Jiali Sheng?</h1>
+<h1>Meet the Developers</h1>
 <section>
-	<h2>About Me</h2>
+	<h2>Jiali Sheng</h2>
 	<img
 		class="profile-photo"
 		src={asset('images/Jiali_Sheng_Photo.png')}

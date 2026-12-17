@@ -1,8 +1,9 @@
 import { API_BASE_URL } from '$app/env/private';
 import { error, fail, redirect } from '@sveltejs/kit';
 import type { ClientGameState } from '@jialisheng/arcade-core';
+import type { PageServerLoad, Actions } from './$types';
 
-export async function load(event) {
+export const load: PageServerLoad = async (event) => {
 	if (!event.locals.user) {
 		return {
 			rooms: []
@@ -22,7 +23,7 @@ export async function load(event) {
 
 	const roomData: { rooms: ClientGameState[] } = await response.json();
 	return { rooms: roomData.rooms };
-}
+};
 
 export const actions = {
 	create: async (event) => {
@@ -92,4 +93,4 @@ export const actions = {
 		}
 		redirect(303, `/games/the-mind/${roomId}/`);
 	}
-};
+} satisfies Actions;
