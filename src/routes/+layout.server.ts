@@ -1,5 +1,7 @@
-export function load(event) {
-	return {
-		user: event.locals.user
-	};
-}
+import type { LayoutServerLoad } from './$types';
+
+export const load: LayoutServerLoad = (event) => {
+    return {
+        user: event.locals.user
+    };
+};

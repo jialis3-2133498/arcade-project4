@@ -1,7 +1,8 @@
 import { error, redirect } from '@sveltejs/kit';
 import { API_BASE_URL } from '$app/env/private';
+import type { RequestHandler } from './$types';
 
-export async function POST(event) {
+export const POST: RequestHandler = async (event) => {
 	const sessionId = event.cookies.get('sid');
 	if (!sessionId) {
 		redirect(303, '/');
@@ -24,4 +25,4 @@ export async function POST(event) {
 	});
 
 	redirect(303, '/games/battleship/');
-}
+};

@@ -1,6 +1,6 @@
 import { API_BASE_URL } from '$app/env/private';
 import { error, fail, redirect } from '@sveltejs/kit';
-
+import type { PageServerLoad, Actions } from './$types';
 /**
  * @typedef {Object} Game
  * @property {string} _id
@@ -11,7 +11,7 @@ import { error, fail, redirect } from '@sveltejs/kit';
  * @property {string} createdAt
  * @property {string} updatedAt
  */
-export async function load(event) {
+export const load: PageServerLoad = async (event) => {
 	if (!event.locals.user) {
 		return {
 			games: []
@@ -36,7 +36,7 @@ export async function load(event) {
 	return {
 		games: gameList
 	};
-}
+};
 
 export const actions = {
 	create: async (event) => {
@@ -111,4 +111,4 @@ export const actions = {
 		}
 		redirect(303, `/games/battleship/${data.gameId}/`);
 	}
-};
+} satisfies Actions;

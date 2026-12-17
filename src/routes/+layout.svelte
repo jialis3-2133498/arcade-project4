@@ -22,5 +22,5 @@
 </main>
 
 <footer class="site-footer">
-	<p>© 2026 Jiali Sheng. Built with HTML, CSS, JavaScript, and SvelteKit.</p>
+	<p>© 2026 Jiali Sheng and Jeremy Spicehandler. Built with HTML, CSS, JavaScript, and SvelteKit.</p>
 </footer>

@@ -1,6 +1,7 @@
 import { API_BASE_URL } from '$app/env/private';
+import type { Handle, HandleFetch} from '@sveltejs/kit/hooks';
 
-export async function handleFetch({ event, request, fetch }) {
+export const handleFetch: HandleFetch = async ({ event, request, fetch }) => {
 	const sessionId = event.cookies.get('sid');
 	const requestUrl = new URL(request.url);
 	const backendUrl = new URL(API_BASE_URL);
@@ -8,9 +9,9 @@ export async function handleFetch({ event, request, fetch }) {
 		request.headers.set('Cookie', `sid=${sessionId}`);
 	}
 	return fetch(request);
-}
+};
 
-export async function handle({ event, resolve }) {
+export const handle: Handle = async ({ event, resolve }) => {
 	event.locals.user = null;
 	const sessionId = event.cookies.get('sid');
 
@@ -29,4 +30,4 @@ export async function handle({ event, resolve }) {
 		}
 	}
 	return resolve(event);
-}
+};
