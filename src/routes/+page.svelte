@@ -14,7 +14,7 @@
 
 <p>
 	Explore my collection of arcade games, challenge yourself, and have fun playing Crossword, 2048,
-	and Battleship.
+	Battleship and The Mind.
 </p>
 
 <div class="game-container">
@@ -35,7 +35,13 @@
 		<p>Challenge another player, locate enemy ships, and sink their entire fleet to win!</p>
 		<a href={resolve('/games/battleship')}>Play Battleship</a>
 	</article>
-</div>
+
+	<article class="game-card">
+		<h2>The Mind</h2>
+		<p>You and your friends team up to try and place the lowest cards in order. No sharing secrets!</p>
+		<a href={resolve('/games/the-mind')}>Play The Mind</a>
+	</article>
+	</div>
 
 <style>
 	.game-container {

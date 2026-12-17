@@ -56,6 +56,6 @@ export const actions = {
 			sameSite: 'lax',
 			maxAge: 7 * 24 * 60 * 60
 		});
-		redirect(303, '/games/battleship/');
+		redirect(303, '/');
 	}
 };
