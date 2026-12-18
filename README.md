@@ -6,10 +6,10 @@ This project extends the previous arcade by introducing The Mind, a cooperative 
 
 The application supports user authentication, multiplayer game rooms, real-time game state synchronization, private player information, reconnection handling, and persistent completed game records.
 
-## Live Website
+## Live Deployment
 
-- Arcade Frontend: TBD
-- Backend API: TBD
+- Frontend: [Arcade](https://cs5610-project4-arcade.onrender.com)
+- Backend API: [Arcade API](https://cs5610-project4-arcade-api.onrender.com)
 
 The frontend and backend are designed to be deployed as separate Render Web Services. Free instances may take additional time to start after a period of inactivity.
 
@@ -288,6 +288,19 @@ The following functionality was tested during local development:
 - WebSocket heartbeat detection of an unresponsive client.
 
 Frontend Svelte diagnostics, TypeScript type checking, and production builds were also performed during development.
+
+### Production Testing
+
+Both the frontend and backend were deployed to Render and tested in the production environment. The following functionality was verified:
+
+- User authentication
+- Multiplayer room creation and joining
+- Room isolation
+- Real-time gameplay and state synchronization
+- Hidden information protection
+- Player disconnection, reconnection, and timeout handling
+- Completed game persistence and history retrieval
+- Regression testing for 2048, Battleship, and Crossword
 
 ## Deployment
 
